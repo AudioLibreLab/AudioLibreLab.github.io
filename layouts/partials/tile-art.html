@@ -1,0 +1,16 @@
+{{- /* Drawings for the four notes tiles, by section name. */ -}}
+<svg class="art" viewBox="0 0 160 80" aria-hidden="true">
+{{- if eq . "harmony" -}}
+<path d="M8 20h144M8 30h144M8 40h144M8 50h144M8 60h144"/>
+{{- range $i, $y := slice 60 55 50 45 40 35 30 25 }}<ellipse class="{{ if in (slice 0 2 4 6) $i }}hot{{ else }}note{{ end }}" cx="{{ add 20 (mul $i 17) }}" cy="{{ $y }}" rx="5.5" ry="4"/>{{ end -}}
+{{- else if eq . "guitar" -}}
+<path d="M12 10h140M12 22h140M12 34h140M12 46h140M12 58h140M12 70h140M40 10v60M68 10v60M96 10v60M124 10v60M152 10v60"/><path class="nut" d="M12 9v62"/>
+<circle class="hot" cx="54" cy="22" r="5"/><circle class="note" cx="82" cy="34" r="5"/><circle class="note" cx="82" cy="46" r="5"/><circle class="hot" cx="110" cy="58" r="5"/><circle class="note" cx="54" cy="70" r="5"/>
+{{- else if eq . "bass" -}}
+<path stroke-width="1.5" d="M12 14h140"/><path stroke-width="2.2" d="M12 31h140"/><path stroke-width="3" d="M12 48h140"/><path stroke-width="4" d="M12 65h140"/><path d="M58 8v64M104 8v64M150 8v64"/><path class="nut" d="M12 8v64"/>
+<circle class="hot" cx="35" cy="65" r="6"/><circle class="note" cx="81" cy="48" r="6"/><circle class="note" cx="81" cy="31" r="6"/><circle class="hot" cx="127" cy="14" r="6"/>
+{{- else -}}
+{{- /* Bossa nova from the grooves page: hi-hat, cross-stick, kick. */ -}}
+{{- range $row, $steps := slice "xxxxxxxx" "x--x--x-" "o--oo--o" }}{{ range $i, $c := split $steps "" }}<rect class="{{ if eq $c "-" }}off{{ else if eq $row 2 }}hot{{ else }}note{{ end }}" x="{{ add 9 (mul $i 18) }}" y="{{ add 10 (mul $row 22) }}" width="14" height="16" rx="3"/>{{ end }}{{ end -}}
+{{- end -}}
+</svg>

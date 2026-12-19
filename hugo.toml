@@ -3,6 +3,28 @@ languageCode = "en"
 title = "AudioLibreLab"
 disableKinds = ["taxonomy", "term", "RSS"]
 
+[outputs]
+home = ["HTML", "JSON"] # JSON: search index
+
+[params]
+description = "Free software to play, record and practise music on Linux, and practice notes on harmony, guitar, bass and rhythm."
+[[params.tiles]]
+id = "harmony"
+text = "Scales, keys, intervals, chords"
+[[params.tiles]]
+id = "guitar"
+text = "Fretboard, triads, arpeggios, solos"
+[[params.tiles]]
+id = "bass"
+text = "Arpeggios and the fretboard"
+[[params.tiles]]
+id = "rhythm"
+text = "Funk, jazz and song grooves to play along with"
+
+# Code colours come from style.css, not from inline styles.
+[markup.highlight]
+noClasses = false
+
 [markup.goldmark.renderer]
 unsafe = true
 

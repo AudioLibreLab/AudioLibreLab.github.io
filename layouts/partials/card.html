@@ -1,0 +1,6 @@
+<article class="card">
+  {{ partial "icon.html" .Params.icon }}
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p>{{ .Params.tagline }}</p>
+  {{ partial "maturity.html" . }}
+</article>

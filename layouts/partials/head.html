@@ -1,15 +1,41 @@
+{{- $title := cond .IsHome (printf "%s: free music software for Linux" site.Title) (printf "%s · %s" (partial "title.html" .) site.Title) -}}
+{{- $desc := site.Params.description -}}
+{{- if not .IsHome -}}{{- with .Params.tagline | default (.Summary | plainify | htmlUnescape | strings.TrimSpace) -}}{{- $desc = . | truncate 180 -}}{{- end -}}{{- end -}}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ partial "title.html" . }} · {{ site.Title }}{{ end }}</title>
-<link rel="stylesheet" href="{{ "style.css" | relURL }}">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ "img/og.jpg" | absURL }}">
+<meta property="og:image:alt" content="AudioLibreLab: free music software for Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" type="image/svg+xml" href="{{ "img/favicon.svg" | relURL }}">
+{{- /* Content-based name: returning visitors never mix new pages with an old cached style. */ -}}
+{{- with resources.Get "style.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{- end }}
 </head>
 <body>
-<header><nav>
-  <a class="brand" href="{{ "/" | relURL }}">🎸 {{ site.Title }}</a>
-  {{ range site.Menus.main }}<a href="{{ .URL | relURL }}">{{ .Name }}</a>{{ end }}
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main">
+  <a class="brand" href="{{ "/" | relURL }}"><img src="{{ "img/favicon.svg" | relURL }}" alt="AudioLibreLab home" width="28" height="28"><span>{{ site.Title }}</span></a>
+  {{ $here := .RelPermalink }}
+  {{ range site.Menus.main }}<a href="{{ .URL | relURL }}"{{ if eq (.URL | relURL) $here }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
   <a href="https://github.com/AudioLibreLab">GitHub</a>
+  <button class="search-open" type="button" aria-haspopup="dialog" title="Search (press /)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Search</button>
 </nav></header>
-<main>
+<dialog id="search" aria-label="Search the site" data-index="{{ "index.json" | relURL }}">
+  <form><input type="text" enterkeyhint="search" aria-label="Search the site" placeholder="Search projects, notes, grooves" autocomplete="off" autofocus></form>
+  <p role="status"></p>
+  <ul></ul>
+</dialog>
+<main id="main">

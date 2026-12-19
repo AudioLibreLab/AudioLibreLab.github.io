@@ -1,0 +1,10 @@
+{{- /* Published notes in the order of the links in the music-notes README, each once. */ -}}
+{{- $pages := slice -}}
+{{- with site.GetPage "/notes" -}}
+  {{- range findRESubmatch `\]\(([^)#:]+)\.md\)` .RawContent -}}
+    {{- with site.GetPage (printf "/notes/%s" (index . 1)) -}}
+      {{- if not (in $pages .) -}}{{- $pages = $pages | append . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pages -}}

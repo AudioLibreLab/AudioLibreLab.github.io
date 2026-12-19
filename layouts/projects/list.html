@@ -1,0 +1,10 @@
+{{ partial "head.html" . }}
+<h1>{{ .Title }}</h1>
+<div class="lead">{{ .Content }}</div>
+{{ range slice "record" "play" "practise" }}
+<section>
+<h2 class="use">{{ humanize . }}</h2>
+{{ partial "project-groups.html" (dict "use" .) }}
+</section>
+{{ end }}
+{{ partial "foot.html" . }}

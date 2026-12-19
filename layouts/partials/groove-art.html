@@ -1,0 +1,16 @@
+{{- /* Drum grid read from a Groove Scribe link: H = cymbals, S = snare, K = feet
+       (there, "x" is the hi-hat foot, not the kick). First two bars only, to stay readable.
+       Takes the parsed URL. */ -}}
+{{- $q := .Query -}}
+{{- $bars := dict -}}
+{{- range slice "H" "S" "K" -}}{{- $bars = merge $bars (dict . (delimit (first 2 (split (strings.Trim ($q.Get .) "|") "|")) "")) -}}{{- end -}}
+{{- $steps := len $bars.H -}}
+{{- $w := div 264.0 $steps -}}
+<svg class="art groove" viewBox="0 0 320 62" aria-hidden="true">
+{{- range $row, $r := slice (slice "H" "Cymbal") (slice "S" "Snare") (slice "K" "Feet") -}}
+<text x="0" y="{{ add 13 (mul $row 22) }}">{{ index $r 1 }}</text>
+{{- $pattern := index $bars (index $r 0) | default (strings.Repeat $steps "-") -}}
+{{- range $i, $c := split $pattern "" -}}
+<rect class="{{ if eq $c "-" }}off{{ else if eq $c "g" }}note ghost{{ else if and (eq $row 2) (ne $c "x") }}hot{{ else }}note{{ end }}" x="{{ add 54 (mul $i $w) }}" y="{{ mul $row 22 }}" width="{{ mul $w 0.8 }}" height="17" rx="2"/>
+{{- end -}}{{- end -}}
+</svg>

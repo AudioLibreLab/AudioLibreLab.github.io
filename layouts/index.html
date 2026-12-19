@@ -1,9 +1,39 @@
 {{ partial "head.html" . }}
-<section class="hero"><h1>{{ site.Title }}</h1>{{ .Content }}</section>
-<div class="cards">
-{{ range (site.GetPage "/projects").Pages.ByWeight }}
-  <a class="card" href="{{ .RelPermalink }}"><h3>{{ .Title }}</h3>{{ partial "maturity.html" . }}<p>{{ .Summary | plainify | truncate 140 }}</p></a>
-{{ end }}
-</div>
-<p class="more"><a href="{{ "/notes/" | relURL }}">Practice notes: harmony, guitar, bass, rhythm →</a></p>
+{{- $jam := site.GetPage "/projects/JamCapture" }}
+<section class="hero">
+  <h1>Play. Record. Practise. <span>On Linux.</span></h1>
+  <div class="lead">{{ .Content }}</div>
+  <p class="actions"><a class="btn primary" href="{{ $jam.RelPermalink }}">Try JamCapture</a><a class="btn" href="{{ "/notes/" | relURL }}">Browse the notes</a></p>
+  {{ partial "waveform.html" . }}
+</section>
+
+<section>
+  <h2 class="use">Record</h2>
+  <div class="feature">
+    <div>
+      <img class="logo" src="{{ $jam.Params.logo | relURL }}" alt="JamCapture logo: a boombox in a burst of colour" width="560" height="494">
+      <p class="lead">{{ $jam.Params.tagline }}</p>
+      <ul>{{ range $jam.Params.benefits }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+      {{ partial "maturity.html" $jam }}
+      <p class="actions"><a class="btn primary" href="{{ $jam.RelPermalink }}#quick-start">Install JamCapture</a></p>
+    </div>
+    <img class="shot" src="{{ $jam.Params.screenshot | relURL }}" alt="{{ $jam.Params.screenshot_alt }}" width="700" height="676">
+  </div>
+</section>
+
+<section>
+  <h2 class="use">Play</h2>
+  {{ partial "project-groups.html" (dict "use" "play") }}
+</section>
+
+<section>
+  <h2 class="use">Practise</h2>
+  {{ partial "project-groups.html" (dict "use" "practise") }}
+  <h3 class="sub">Practice notes, for any musician</h3>
+  <div class="tiles">
+  {{ range site.Params.tiles }}
+    <a class="tile" href="{{ "/notes/" | relURL }}#{{ .id }}">{{ partial "tile-art.html" .id }}<strong>{{ humanize .id }}</strong><span>{{ .text }}</span></a>
+  {{ end }}
+  </div>
+</section>
 {{ partial "foot.html" . }}
