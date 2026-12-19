@@ -31,5 +31,11 @@
   {{ $here := .RelPermalink }}
   {{ range site.Menus.main }}<a href="{{ .URL | relURL }}"{{ if eq (.URL | relURL) $here }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
   <a href="https://github.com/AudioLibreLab">GitHub</a>
+  <button class="search-open" type="button" aria-haspopup="dialog" title="Search (press /)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Search</button>
 </nav></header>
+<dialog id="search" aria-label="Search the site" data-index="{{ "index.json" | relURL }}">
+  <form><input type="text" enterkeyhint="search" aria-label="Search the site" placeholder="Search projects, notes, grooves" autocomplete="off" autofocus></form>
+  <p role="status"></p>
+  <ul></ul>
+</dialog>
 <main id="main">

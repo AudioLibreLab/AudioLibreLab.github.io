@@ -3,6 +3,9 @@ languageCode = "en"
 title = "AudioLibreLab"
 disableKinds = ["taxonomy", "term", "RSS"]
 
+[outputs]
+home = ["HTML", "JSON"] # JSON: search index
+
 [params]
 description = "Free software to play, record and practise music on Linux, and practice notes on harmony, guitar, bass and rhythm."
 [[params.tiles]]

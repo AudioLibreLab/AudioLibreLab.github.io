@@ -3,4 +3,7 @@
   <p>AudioLibreLab · free software for music, made by one musician</p>
   <p><a href="https://github.com/sponsors/AudioLibreLab">♥ Sponsor</a><a href="https://github.com/AudioLibreLab">GitHub</a></p>
 </footer>
+{{- with resources.Get "search.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" defer></script>
+{{- end }}
 </body></html>

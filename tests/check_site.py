@@ -3,6 +3,7 @@
 
 Build it first with: hugo --minify -d <built-site-dir>
 """
+import json
 import re
 import sys
 from html.parser import HTMLParser
@@ -120,6 +121,13 @@ def check(root, notes):
     links = sum("/groove/?" in h for h in by_url["/notes/rhythm/groove-scribe-grooves/"].links)
     if not links or grooves.count("art groove") != links:
         errors.append(f"grooves: {grooves.count('art groove')} drawings for {links} grooves")
+    search = root / "index.json"
+    found = {e["url"]: e for e in json.loads(search.read_text())} if search.is_file() else {}
+    for url in sorted(set(by_url) - {"/", "/projects/", "/notes/"} ^ set(found)):
+        errors.append(f"{url}: search index and pages differ")
+    for url, e in found.items():
+        if not e["title"] or not e["text"] or "Cymbal Snare Feet" in e["text"]:
+            errors.append(f"{url}: bad search entry")
     return len(pages), errors
 
 

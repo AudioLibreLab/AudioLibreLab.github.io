@@ -1,0 +1,8 @@
+{{- /* Search index, read by assets/search.js. Drawings and the main title are left out of the text. */ -}}
+{{- $out := slice -}}
+{{- range site.RegularPages -}}
+{{- $text := replaceRE `(?s)<svg.*?</svg>|<h1.*?</h1>` "" .Content | plainify | htmlUnescape | replaceRE `\s+` " " -}}
+{{- $kind := .Section | humanize -}}{{- if eq .Section "notes" -}}{{- $kind = path.Base .File.Dir | humanize -}}{{- end -}}
+{{- $out = $out | append (dict "url" .RelPermalink "title" (partial "title.html" .) "kind" $kind "text" (printf "%s %s" (.Params.tagline | default "") $text | strings.TrimSpace)) -}}
+{{- end -}}
+{{- $out | jsonify -}}
