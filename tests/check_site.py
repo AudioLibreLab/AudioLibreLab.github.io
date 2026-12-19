@@ -113,6 +113,13 @@ def check(root, notes):
         got = by_url[url].rel if url in by_url else "page missing"
         if got != want:
             errors.append(f"{url}: previous/next is {got}, expected {want}")
+    index = (root / "notes/index.html").read_text()
+    if index.count('class="art"') + index.count("class=art") != 4:
+        errors.append("/notes/: expected 4 section drawings")
+    grooves = (root / "notes/rhythm/groove-scribe-grooves/index.html").read_text()
+    links = sum("/groove/?" in h for h in by_url["/notes/rhythm/groove-scribe-grooves/"].links)
+    if not links or grooves.count("art groove") != links:
+        errors.append(f"grooves: {grooves.count('art groove')} drawings for {links} grooves")
     return len(pages), errors
 
 

@@ -108,6 +108,16 @@ pre code{padding:0;background:none}
 table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:1.2rem 0}
 td,th{border:1px solid var(--line);padding:.35rem .7rem}
 th{background:var(--panel)}
+/* Notes index and grooves */
+.sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:1.2rem;margin-top:2rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.4rem}
+.panel h2{margin:0 0 .6rem}.panel .art{width:160px;margin-bottom:1rem}
+.panel ol,.panel ul{margin:0;padding-left:1.3rem}.panel li{margin:.4rem 0}
+.prose ul:has(.groove){list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem}
+.prose li:has(.groove){margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.prose li:has(.groove):hover{border-color:var(--accent)}
+.groove{margin-bottom:.8rem}.groove text{fill:var(--muted);stroke:none;font:12px var(--sans)}.groove .ghost{opacity:.45}
+
 .pager{display:flex;flex-wrap:wrap;gap:1rem;max-width:70ch;margin-top:3rem}
 .pager a{flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:.8rem 1.1rem;text-decoration:none;background:var(--panel)}
 .pager a:hover{border-color:var(--accent)}

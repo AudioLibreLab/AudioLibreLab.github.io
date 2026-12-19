@@ -1,0 +1,12 @@
+{{ partial "head.html" . }}
+{{- /* The music-notes README, one panel per "## " section, with its drawing when there is one. */ -}}
+{{- $parts := split .Content "<h2" }}
+{{- $tiles := slice }}{{ range site.Params.tiles }}{{ $tiles = $tiles | append .id }}{{ end }}
+<div class="prose">{{ index $parts 0 | safeHTML }}</div>
+<div class="sections">
+{{- range after 1 $parts }}
+{{- $id := "" }}{{ with findRESubmatch `^ id="([^"]+)"` . 1 }}{{ $id = index . 0 1 }}{{ end }}
+<section class="panel">{{ if in $tiles $id }}{{ partial "tile-art.html" $id }}{{ end }}<div>{{ printf "<h2%s" . | safeHTML }}</div></section>
+{{- end }}
+</div>
+{{ partial "foot.html" . }}

@@ -15,5 +15,5 @@
   {{- end -}}
   {{- with $u.Fragment -}}{{- $dest = printf "%s#%s" $dest . -}}{{- end -}}
 {{- end -}}
-<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if strings.HasPrefix $dest "http" }} rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if strings.HasPrefix $dest "http" }} rel="noopener"{{ end }}>{{ if and (strings.HasSuffix $u.Path "/groove/") ($u.Query.Get "H") }}{{ partial "groove-art.html" $u }}{{ end }}{{ .Text | safeHTML }}</a>
 {{- /**/ -}}
