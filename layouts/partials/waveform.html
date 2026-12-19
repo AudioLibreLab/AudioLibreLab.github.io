@@ -1,0 +1,8 @@
+{{- /* Decorative waveform: fixed shape, gently moving (see style.css). */ -}}
+<svg class="wave" viewBox="0 0 720 120" preserveAspectRatio="none" aria-hidden="true">
+{{- range $i := seq 0 71 }}
+{{- $a := math.Abs (math.Sin (mul $i 0.55)) }}{{ $b := math.Abs (math.Sin (add (mul $i 0.17) 0.6)) }}{{ $c := math.Abs (math.Cos (mul $i 1.9)) }}
+{{- $h := math.Round (add 8 (mul 104 (mul $b (add (mul 0.6 $a) (mul 0.4 $c))))) }}
+<rect{{ if eq $i 46 }} class="head"{{ else if gt $i 46 }} class="todo"{{ end }} x="{{ add 3 (mul $i 10) }}" y="{{ if eq $i 46 }}0{{ else }}{{ div (sub 120.0 $h) 2 }}{{ end }}" width="4" height="{{ if eq $i 46 }}120{{ else }}{{ $h }}{{ end }}" rx="2" style="--d:-{{ mod (mul $i 7) 24 }}"/>
+{{- end }}
+</svg>

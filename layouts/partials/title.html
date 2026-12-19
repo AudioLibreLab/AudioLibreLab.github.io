@@ -1,4 +1,6 @@
+{{- /* Title of a page; notes have no front matter, so use their first "# " heading. */ -}}
 {{- $t := .Title -}}
+{{- if not $t -}}{{- with findRESubmatch `(?m)^# +(.+)$` .RawContent 1 -}}{{- $t = index . 0 1 -}}{{- end -}}{{- end -}}
 {{- if and (not $t) .File -}}{{- $t = .File.ContentBaseName | humanize -}}{{- end -}}
 {{- if and (not $t) .Section -}}{{- $t = .Section | humanize -}}{{- end -}}
 {{- return $t -}}

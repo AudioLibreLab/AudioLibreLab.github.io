@@ -1,0 +1,21 @@
+{{ partial "head.html" . }}
+<p class="crumb"><a href="{{ "/projects/" | relURL }}">Projects</a> / {{ .Params.use | humanize }}</p>
+<header class="project{{ if .Params.logo }} has-logo{{ end }}">
+  {{ with .Params.logo }}<img src="{{ . | relURL }}" alt="{{ $.Title }} logo" width="560" height="494">{{ else }}{{ partial "icon.html" .Params.icon }}{{ end }}
+  <div>
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ .Params.tagline }}</p>
+    {{ partial "maturity.html" . }}
+    <p class="actions">
+      {{ with .Params.video }}<a class="btn" href="{{ . }}">Watch the demo</a>{{ end }}
+      <a class="btn primary" href="#quick-start">Quick start</a>
+      <a class="btn" href="{{ .Params.repo }}">View on GitHub</a>
+    </p>
+  </div>
+</header>
+<div class="prose">
+  <p><strong>Who it is for:</strong> {{ .Params.audience }}</p>
+  {{ with .Params.screenshot }}<img class="shot" src="{{ . | relURL }}" alt="{{ $.Params.screenshot_alt }}" width="700" height="676" loading="lazy">{{ end }}
+  {{ .Content }}
+</div>
+{{ partial "foot.html" . }}

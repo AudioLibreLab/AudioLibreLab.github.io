@@ -34,12 +34,12 @@ front matter and are read by both home and project pages. Notes order comes from
 
 **Interfaces:** `python3 tests/check_site.py <built-site-dir>`; exits 1 and lists problems.
 
-- [ ] Check every HTML page: internal `href`/`src` and `#fragment` targets exist; no external
+- [x] Check every HTML page: internal `href`/`src` and `#fragment` targets exist; no external
   `src`, stylesheet or iframe; every `img` has non-empty `alt`; exactly one `h1`; `og:title`,
   `og:description`, `og:image` present; a skip link to `#main`. Home contains the headline, both
   button labels and the Sponsors link; notes pages have the expected previous/next links, each
   note once.
-- [ ] Run on the current site. Expected: FAIL (no metadata, no headline).
+- [x] Run on the current site. Expected: FAIL (no metadata, no headline).
 
 ### Task 2: Shell, home and project pages
 
@@ -51,28 +51,28 @@ pane, `og.jpg` 1200x630, `favicon.svg`).
 **Interfaces:** project front matter: `use` (record|play|practise), `icon`, `tagline`, `audience`,
 optional `logo`, `screenshot`, `screenshot_alt`, `video`. `icon.html` takes an icon name.
 
-- [ ] Home order: hero, Record (JamCapture), Play (Stompbox, linux-mao, midi2osc), Practise
+- [x] Home order: hero, Record (JamCapture), Play (Stompbox, linux-mao, midi2osc), Practise
   (grillepain, ireal2jjazzlab, then four notes tiles linking to `/notes/#harmony` etc.).
-- [ ] Project pages: tagline, maturity, audience, picture, body with quick start, repository button.
+- [x] Project pages: tagline, maturity, audience, picture, body with quick start, repository button.
   `video` renders a "Watch the demo" link only when set. Commands come from each README as published
   on `main`.
-- [ ] Run the checker. Expected: only the notes checks fail.
+- [x] Run the checker. Expected: only the notes checks fail.
 
 ### Task 3: Notes pages
 
 **Files:** Modify `layouts/partials/title.html`, `layouts/_default/list.html`. Create
 `layouts/notes/single.html`.
 
-- [ ] Title of a note without front matter: its first `# ` heading, else the file name.
-- [ ] Previous/next: ordered unique `.md` links of the `/notes` page that resolve to a page.
-- [ ] Run the checker. Expected: PASS.
+- [x] Title of a note without front matter: its first `# ` heading, else the file name.
+- [x] Previous/next: ordered unique `.md` links of the `/notes` page that resolve to a page.
+- [x] Run the checker. Expected: PASS.
 
 ### Task 4: Stylesheet and visual check
 
-**Files:** Rewrite `static/style.css`.
+**Files:** Move `static/style.css` to `assets/style.css` (fingerprinted, so old cached styles are never mixed with new pages) and rewrite it.
 
-- [ ] Palette from JamCapture: background `#12141c`, text `#efe6d2`, muted `#a59a85`, amber
+- [x] Palette from JamCapture: background `#12141c`, text `#efe6d2`, muted `#a59a85`, amber
   `#d9ac52`, record red for accents only. Serif headings, system sans body, 70ch notes column.
-- [ ] Screenshots of home, a project, notes index and a note at 1200 px and 360 px, dark and light;
+- [x] Screenshots of home, a project, notes index and a note at 1200 px and 360 px, dark and light;
   measure that page width never exceeds the viewport; compute text contrast.
-- [ ] Checker and `hugo --minify` pass; whole-branch review; fix findings; commit.
+- [x] Checker and `hugo --minify` pass; whole-branch review; fix findings; commit.

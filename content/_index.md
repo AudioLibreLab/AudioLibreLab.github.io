@@ -1,6 +1,5 @@
 ---
 title: AudioLibreLab
 ---
-Free software for playing, recording and practising music on Linux: an "audio as code"
-studio, jam recording, solo analysis, iReal Pro chord charts, and practice notes on harmony,
-guitar, bass and rhythm.
+Free software to run your home studio, record your jams and work on your solos, with practice
+notes on harmony, guitar, bass and rhythm.

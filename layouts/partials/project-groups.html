@@ -1,0 +1,4 @@
+{{- /* Project cards for one use: (dict "use" "play"). */ -}}
+<div class="cards">
+{{ range where (site.GetPage "/projects").Pages.ByWeight "Params.use" .use }}{{ partial "card.html" . }}{{ end }}
+</div>
