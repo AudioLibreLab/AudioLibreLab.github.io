@@ -69,7 +69,8 @@ def check(root, notes):
     errors = []
     pages = {}
     for f in root.rglob("*.html"):
-        if f.name == "index.html":
+        # Unlisted standalone pages (noindex) are not part of the site.
+        if f.name == "index.html" and 'content="noindex' not in f.read_text()[:2000]:
             rel = f.parent.relative_to(root).as_posix()
             pages[f] = ("/" if rel == "." else f"/{rel}/", Page(f.read_text()))
     for url, p in pages.values():
