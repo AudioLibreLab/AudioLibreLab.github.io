@@ -20,6 +20,10 @@ benefits:
 JamCapture records your instruments and the music you play along with as separate tracks, then
 mixes them into a FLAC file. With **Auto takes**, a long session is split into one file per song.
 
+There is also a **looper**: add an audio file as a backing track, choose a passage, slow it down
+without changing its pitch, and repeat it. It helps to transcribe a solo or work on a rhythm part,
+and you can record yourself over the loop.
+
 ## Quick start
 
 It runs on Linux with PipeWire, the default sound server of recent distributions. On Ubuntu or
