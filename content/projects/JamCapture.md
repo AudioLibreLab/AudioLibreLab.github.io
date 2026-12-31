@@ -9,7 +9,8 @@ tagline: "Record your jam sessions from your browser: one click, every track, mi
 audience: musicians on Linux who play along with a backing track and want to hear themselves back.
 logo: img/jamcapture-logo.webp
 screenshot: img/jamcapture-record.webp
-screenshot_alt: "JamCapture's Record page: a large red record button, with guitar, mic and backing track ready"
+screenshot_alt: "JamCapture's Record page: a large red record button, with the guitar and the mic ready"
+guide: /guide/
 benefits:
   - "**Every track separate.** Your instruments and the backing track, then a mix."
   - "**Any backing track.** A browser, Spotify, VLC: whatever plays through PipeWire."
@@ -37,6 +38,8 @@ jamcapture serve
 
 Open the address it prints, press **REC**, play, press **STOP**. Your recordings land in
 `~/Audio/JamCapture/Recordings/`.
+
+The [illustrated guide](../guide/_index.md) then has one short page for each thing you want to do.
 
 For Fedora, Arch or an install without `sudo`, see the
 [README](https://github.com/AudioLibreLab/JamCapture#install).

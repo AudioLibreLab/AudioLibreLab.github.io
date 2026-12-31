@@ -1,0 +1,14 @@
+{{ partial "head.html" . }}
+{{- $pages := .CurrentSection.Pages.ByWeight }}{{ $at := .Params.weight }}
+<p class="crumb"><a href="{{ (site.GetPage "/projects/JamCapture").RelPermalink }}">JamCapture</a> / <a href="{{ "/guide/" | relURL }}">Guide</a></p>
+<h1>{{ .Title }}</h1>
+<p class="lead">{{ .Params.tagline }}</p>
+<div class="how">
+  <article class="prose">{{ .Content }}</article>
+  <img class="shot" src="{{ .Params.picture | relURL }}" alt="{{ .Params.picture_alt }}" width="620" height="{{ .Params.picture_height }}">
+</div>
+<nav class="pager" aria-label="Other pages of the guide">
+  {{ range where $pages "Params.weight" (sub $at 1) }}<a rel="prev" href="{{ .RelPermalink }}"><small>← Previous</small>{{ .Title }}</a>{{ end }}
+  {{ range where $pages "Params.weight" (add $at 1) }}<a rel="next" href="{{ .RelPermalink }}"><small>Next →</small>{{ .Title }}</a>{{ end }}
+</nav>
+{{ partial "foot.html" . }}

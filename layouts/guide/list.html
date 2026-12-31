@@ -1,0 +1,11 @@
+{{ partial "head.html" . }}
+<p class="crumb"><a href="{{ "/projects/" | relURL }}">Projects</a> / <a href="{{ (site.GetPage "/projects/JamCapture").RelPermalink }}">JamCapture</a></p>
+<h1>{{ .Title }}</h1>
+<div class="lead">{{ .Content }}</div>
+<div class="cards guide">
+{{ range .Pages.ByWeight }}
+  <article class="card"><img src="{{ .Params.picture | relURL }}" alt="{{ .Params.picture_alt }}" width="620" height="{{ .Params.picture_height }}" loading="lazy">
+    <h2><a href="{{ .RelPermalink }}">{{ .Params.weight }}. {{ .Title }}</a></h2><p>{{ .Params.tagline }}</p></article>
+{{ end }}
+</div>
+{{ partial "foot.html" . }}

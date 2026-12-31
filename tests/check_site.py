@@ -122,9 +122,19 @@ def check(root, notes):
     links = sum("/groove/?" in h for h in by_url["/notes/rhythm/groove-scribe-grooves/"].links)
     if not links or grooves.count("art groove") != links:
         errors.append(f"grooves: {grooves.count('art groove')} drawings for {links} grooves")
+    guide = sorted(u for u in by_url if re.fullmatch(r"/guide/.+/", u))
+    seen, url = [], next((u for u in guide if "prev" not in by_url[u].rel), None)
+    while url and url not in seen:
+        seen.append(url)
+        url = by_url[url].rel.get("next")
+    if not guide or sorted(seen) != guide:
+        errors.append(f"/guide/: next goes through {seen}, the pages are {guide}")
+    for url in guide:
+        if url not in by_url["/guide/"].links:
+            errors.append(f"/guide/: no link to {url}")
     search = root / "index.json"
     found = {e["url"]: e for e in json.loads(search.read_text())} if search.is_file() else {}
-    for url in sorted(set(by_url) - {"/", "/projects/", "/notes/"} ^ set(found)):
+    for url in sorted(set(by_url) - {"/", "/projects/", "/notes/", "/guide/"} ^ set(found)):
         errors.append(f"{url}: search index and pages differ")
     for url, e in found.items():
         if not e["title"] or not e["text"] or "Cymbal Snare Feet" in e["text"]:
