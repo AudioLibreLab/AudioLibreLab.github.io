@@ -45,6 +45,19 @@ excludeFiles = ["README.md", "LICENSE", ".git/**", "tools/**"]
 source = "../music-notes/README.md"
 target = "content/notes/_index.md"
 
+# The illustrated guide comes from the JamCapture repository (no copy), cloned next to this one.
+# In CI, it is the one of the latest release: readers install releases.
+[[module.mounts]]
+source = "static"
+target = "static"
+[[module.mounts]]
+source = "../JamCapture/docs/guide"
+target = "content/guide"
+excludeFiles = ["img/**"]
+[[module.mounts]]
+source = "../JamCapture/docs/guide/img"
+target = "static/img"
+
 [menus]
 [[menus.main]]
 name = "Projects"

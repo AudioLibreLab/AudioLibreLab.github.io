@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
   repository_dispatch:
-    types: [music-notes-updated]
+    types: [music-notes-updated, jamcapture-released]
 permissions:
   contents: read
   pages: write
@@ -23,6 +23,16 @@ jobs:
         with:
           repository: AudioLibreLab/music-notes
           path: music-notes
+      - id: jamcapture
+        name: Latest JamCapture release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "tag=$(gh release view -R AudioLibreLab/JamCapture --json tagName --jq .tagName)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: AudioLibreLab/JamCapture
+          ref: ${{ steps.jamcapture.outputs.tag }}
+          path: JamCapture
       - uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: "0.154.5"
